@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import PayGateButton from "./paygatebutton";
 import { combineUrlAndPath } from "../../functions/combineurlandpath";
 import useTenant from "../tenant/context/usetenant";
-import useUser from "../auth/context/useuser.js";
+import useUser from "../auth/context/useuser";
 
 const PayGate = ({ onGetOrder, onPaid }) => {
   if (!onGetOrder) {

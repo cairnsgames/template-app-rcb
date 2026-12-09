@@ -9,6 +9,25 @@ export type GpsAddressParts = {
   countryCode: string;
 };
 
+/** Subset of `GET nominatim.openstreetmap.org/reverse?format=json` that we read (all address keys optional). */
+export type NominatimAddress = {
+  road?: string;
+  suburb?: string;
+  city?: string;
+  town?: string;
+  village?: string;
+  county?: string;
+  state?: string;
+  postcode?: string;
+  country?: string;
+  country_code?: string;
+};
+
+export type NominatimReverseResponse = {
+  display_name?: string;
+  address: NominatimAddress;
+};
+
 export type LocationCache = Record<string, GpsAddressParts>;
 
 export type GPSContextValue = {

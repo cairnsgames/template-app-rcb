@@ -42,6 +42,17 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
   return R * c;
 }
 
+/**
+ * @param {{
+ *   value?: unknown,
+ *   onSelected?: (raw: object) => void,
+ *   lat?: number | string,
+ *   lng?: number | string,
+ *   className?: string,
+ *   style?: import("react").CSSProperties,
+ *   debounceDelay?: number,
+ * }} [props]
+ */
 const LocationSearch =({
   value,
   onSelected,

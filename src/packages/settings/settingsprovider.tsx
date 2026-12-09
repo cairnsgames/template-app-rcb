@@ -1,8 +1,8 @@
 import { useState, createContext, useEffect, useMemo } from "react";
 import { useUser } from "../auth/context/useuser";
 import useTenant from "../tenant/context/usetenant";
-import { logUntypedResponse } from "../../functions/loguntypedresponse";
-import { Setting, SettingsContextValue } from "./settings.types";
+import { apiFetch } from "../../functions/apifetch";
+import { MySettingsResponse, Setting, SettingsContextValue } from "./settings.types";
 
 export const SettingsContext = createContext<SettingsContextValue | undefined>(undefined);
 
@@ -24,13 +24,9 @@ export const SettingsProvider = ({ children }: SettingsProviderProps) => {
 
   useEffect(() => {
     if (user?.id) {
-      fetch(`${process.env.REACT_APP_SETTINGS_API}/mysettings/${user.id}`, {
-        method: "GET",
-        headers: { "Content-Type": "application/json", APP_ID: tenant },
-      })
-        .then((res) => res.json())
+      apiFetch<MySettingsResponse>(process.env.REACT_APP_SETTINGS_API, `mysettings/${user.id}`, { tenant })
         .then((res) => {
-          setSettings(logUntypedResponse<Setting[]>("settingsprovider.mysettings", res));
+          setSettings(res);
         })
         .catch(() => {
           setSettings([]);

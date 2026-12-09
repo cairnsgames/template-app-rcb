@@ -20,6 +20,10 @@ const data = logUntypedResponse<unknown>("myprovider.fetchSomething", await res.
 
 ---
 
+## Typed API workflow
+
+Backend types are derived from the PHP source in `C:\projects\libraries_php\<domain>\` (declarative `*config.php` / `api.php`: `select` = response columns, `create`/`update` = request columns). Calls go through `apiFetch<TResponse, TBody>` (`src/functions/apifetch.ts`, shared types in `apitypes.ts`) instead of raw `fetch`. Use `logUntypedResponse` only for endpoints not yet typed.
+
 ## Already Done
 
 ### src/functions/ ✅
@@ -75,7 +79,7 @@ Endpoint: `POST ${REACT_APP_FLAGS_API}/getfeatureflags.php`
 - [x] Convert `flagssummarypage.js` → `.tsx`
 - [x] Convert `summary.js` → `.tsx`
 - [x] Create `featureflags.types.ts`
-  - [ ] Type `GetFeatureFlagsResponse` for `POST .../getfeatureflags.php`
+  - [x] Type `GetFeatureFlagsRequest`/`GetFeatureFlagsResponse` for `POST .../getfeatureflags.php` (now via `apiFetch`)
 
 ### `src/packages/device` (4 files)
 No external API — uses `@capacitor/device`; `DeviceInfo` and `DeviceId` types come from the library.
@@ -90,7 +94,7 @@ Endpoint: `GET https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lng}&f
 - [x] Convert `usegps.js` → `.ts`
 - [x] Convert `selectlocationmodal.js` → `.tsx`
 - [x] Create `gps.types.ts`
-  - [ ] Type `NominatimReverseResponse` for `GET nominatim.openstreetmap.org/reverse`
+  - [x] Type `NominatimReverseResponse` for `GET nominatim.openstreetmap.org/reverse`
 
 ### `src/packages/settings` (4 files)
 Endpoint: `GET ${REACT_APP_SETTINGS_API}/mysettings/${userId}`
@@ -99,81 +103,81 @@ Endpoint: `GET ${REACT_APP_SETTINGS_API}/mysettings/${userId}`
 - [x] Convert `settingssummarypage.js` → `.tsx`
 - [x] Convert `summary.js` → `.tsx`
 - [x] Create `settings.types.ts`
-  - [ ] Type `Setting` for `GET .../mysettings/${userId}`
+  - [x] Type `Setting`/`MySettingsResponse` for `GET .../mysettings/${userId}` (now via `apiFetch`)
 
 ---
 
-## Phase 3 — Data utilities & forms
+## Phase 3 — Data utilities & forms ✅
 
 ### `src/packages/datahooks` (5 files: usedata, usefetch, usefilter, usepagination, usesort)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `datahooks.types.ts`
-  - [ ] `FetchState<T>` generic type
-  - [ ] `PaginationState` type
-  - [ ] `SortState` type
-  - [ ] `FilterState` type
+- [x] Convert to `.ts`/`.tsx`
+- [x] Create `datahooks.types.ts`
+  - [x] `FetchState<T>` generic type
+  - [x] `PaginationState` type
+  - [x] `SortState` type
+  - [x] `FilterState` type
 
 ### `src/packages/forms` (index + components/)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `forms.types.ts`
-  - [ ] `FormField` type
-  - [ ] `FormConfig` type
+- [x] Convert to `.ts`/`.tsx`
+- [x] Create `forms.types.ts`
+  - [x] `FormField` type
+  - [x] `FormConfig` type
 
 ### `src/packages/router` (custom hash router)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `router.types.ts`
-  - [ ] `RouteProps` type
-  - [ ] `RouterProps` type
+- [x] Convert to `.ts`/`.tsx`
+- [x] Create `router.types.ts`
+  - [x] `RouteProps` type
+  - [x] `RouterProps` type
 
 ---
 
-## Phase 4 — Core providers (auth, profile, tenant, translation, tracker)
+## Phase 4 — Core providers (auth, profile, tenant, translation, tracker) ✅
 
 ### `src/packages/auth` (partial — `types/user.types.ts` exists)
 Existing types: `Permission`, `User`
-- [ ] Convert `authprovider.js` → `.tsx`
-- [ ] Convert `useauth.js` → `.ts`
-- [ ] Convert `useuser.js` → `.ts`
-- [ ] Convert form components (5 files) → `.tsx`
-- [ ] Extend `user.types.ts` as needed
+- [x] Convert `authprovider.js` → `.tsx`
+- [x] Convert `useauth.js` → `.ts`
+- [x] Convert `useuser.js` → `.ts`
+- [x] Convert form components (5 files) + `components/summary` → `.tsx`
+- [x] Extend `user.types.ts` as needed
   - [x] `Permission` type
   - [x] `User` type
-  - [ ] `AuthContext` type
-  - [ ] API response types for auth endpoints → `logUntypedResponse` until typed
+  - [x] `AuthContextValue` type (`types/auth.types.ts`)
+  - [x] API request/response types for the auth endpoints (`types/auth.types.ts`, derived from `libraries_php/auth`); form prop types added
 
 ### `src/packages/profile` (partial — `types/property.types.ts` exists)
 Existing types: `PropertyValue`, `Property`
-- [ ] Convert `profileform.js` → `.tsx`
-- [ ] Convert `userpropertyform.js` → `.tsx`
-- [ ] Extend `property.types.ts` as needed
+- [x] Convert `profileform.js` → `.tsx`
+- [x] Convert `userpropertyform.js` → `.tsx`
+- [x] Extend `property.types.ts` as needed
   - [x] `PropertyValue` type
   - [x] `Property` type
-  - [ ] `Profile` type
-  - [ ] API response types for profile endpoints → `logUntypedResponse` until typed
+  - [x] `Profile` type
+  - [x] API response types for profile endpoints — none; profile has no API calls of its own (saves go through `saveUser`/`saveProperties` in auth)
 
 ### `src/packages/tenant` (4 context files + component/ + pages/)
-- [ ] Convert context files to `.ts`/`.tsx`
-  - [ ] `tenantprovider.js` → `.tsx`
-  - [ ] `useconfig.js` → `.ts`
-  - [ ] `useparams.js` → `.ts`
-  - [ ] `usetenant.js` → `.ts`
-- [ ] Convert component/ and pages/ to `.tsx`
-- [ ] Create `tenant.types.ts`
-  - [ ] `Tenant` type
-  - [ ] `TenantConfig` type
-  - [ ] `TenantContext` type
-  - [ ] API response type for tenant fetch → `logUntypedResponse` until typed
+- [x] Convert context files to `.ts`/`.tsx`
+  - [x] `tenantprovider.js` → `.tsx`
+  - [x] `useconfig.js` → `.ts`
+  - [x] `useparams.js` → `.ts`
+  - [x] `usetenant.js` → `.ts`
+- [x] Convert component/ and pages/ to `.tsx`
+- [x] Create `tenant.types.ts`
+  - [x] `Tenant` type
+  - [x] `TenantConfig` type
+  - [x] `TenantContext` type
+  - [x] API response type for tenant fetch → `logUntypedResponse` until typed
 
 ### `src/packages/translation` (4 files + locales/)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `translation.types.ts`
-  - [ ] `TranslationConfig` type
+- [x] Convert to `.ts`/`.tsx`
+- [x] Create `translation.types.ts`
+  - [x] `TranslationConfig` type
 
 ### `src/packages/tracker` (7 files)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `tracker.types.ts`
-  - [ ] `TrackEvent` type
-  - [ ] API response type for tracker → `logUntypedResponse` until typed
+- [x] Convert to `.ts`/`.tsx`
+- [x] Create `tracker.types.ts`
+  - [x] `TrackEvent` type
+  - [x] API response type for tracker → `logUntypedResponse` until typed
 
 ---
 
