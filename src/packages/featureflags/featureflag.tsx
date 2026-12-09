@@ -1,6 +1,11 @@
 import React, { createContext, useEffect, useState, useMemo } from "react";
-import { logUntypedResponse } from "../../functions/loguntypedresponse";
-import { FeatureFlags, FeatureFlagContextValue, GetFeatureFlagsResponse } from "./featureflags.types";
+import { apiFetch } from "../../functions/apifetch";
+import {
+  FeatureFlags,
+  FeatureFlagContextValue,
+  GetFeatureFlagsRequest,
+  GetFeatureFlagsResponse,
+} from "./featureflags.types";
 
 export const FeatureFlagContext = createContext<FeatureFlagContextValue | undefined>(undefined);
 
@@ -20,20 +25,21 @@ export const FeatureFlagProvider = ({ tag, children, user, tenant }: FeatureFlag
   }
 
   useEffect(() => {
-    const body = {
-      userid: user?.id,
-      accountlevel: user?.accountlevel,
-      admin: user?.admin,
-    };
-    fetch(`${process.env.REACT_APP_FLAGS_API}/getfeatureflags.php`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", APP_ID: tenant ?? "" },
-      body: JSON.stringify(body),
-    })
-      .then((res) => res.json())
+    apiFetch<GetFeatureFlagsResponse, GetFeatureFlagsRequest>(
+      process.env.REACT_APP_FLAGS_API,
+      "getfeatureflags.php",
+      {
+        method: "POST",
+        tenant,
+        body: {
+          userid: user?.id,
+          accountlevel: user?.accountlevel,
+          admin: user?.admin,
+        },
+      },
+    )
       .then((data) => {
-        const typed = logUntypedResponse<GetFeatureFlagsResponse>("featureflag.getfeatureflags", data);
-        setFeatureFlags(typed.result ?? {});
+        setFeatureFlags(data.result ?? {});
       })
       .catch(() => {
         setFeatureFlags({});

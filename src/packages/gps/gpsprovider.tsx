@@ -1,6 +1,5 @@
 import React, { createContext, useState } from "react";
-import { logUntypedResponse } from "../../functions/loguntypedresponse";
-import { GpsAddressParts, GPSContextValue, LocationCache } from "./gps.types";
+import { GpsAddressParts, GPSContextValue, LocationCache, NominatimReverseResponse } from "./gps.types";
 
 export const GPSContext = createContext<GPSContextValue | undefined>(undefined);
 
@@ -23,10 +22,7 @@ export const GPSProvider = ({ children }: GPSProviderProps) => {
 
       const apiUrl = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`;
       const response = await fetch(apiUrl);
-      const raw = logUntypedResponse<{ address: Record<string, string> }>(
-        "gpsprovider.getLocationDetails",
-        await response.json()
-      );
+      const raw = (await response.json()) as NominatimReverseResponse;
 
       const addressParts: GpsAddressParts = {
         road: raw.address.road || "",

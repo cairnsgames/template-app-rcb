@@ -58,7 +58,7 @@ const CapturePhoto = ({
     const referMatch = url.match(referRegex);
     if (referMatch) {
       const oldId = referMatch[1];
-      return await oldIdToNewMapping(oldId);
+      return String(await oldIdToNewMapping(oldId));
     }
     return null;
   };

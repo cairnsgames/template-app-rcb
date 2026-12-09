@@ -13,7 +13,8 @@ const useFileLoader = (
   const { token } = useUser();
   const url = combineUrlAndPath(process.env.REACT_APP_CONTENT_API, `uploadfile.php?pre=${prefix}`);
   const [fileData, setFileData] = useState();
-  const fileInputRef = useRef();
+  /** @type {import("react").MutableRefObject<HTMLInputElement | null>} */
+  const fileInputRef = useRef(null);
   const [file, setFile] = useState();
   const [percent, setPercent] = useState();
   const [loaded, setLoaded] = useState();
