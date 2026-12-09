@@ -3,25 +3,18 @@ import Tracker from "../../tracker/tracker";
 import NewsCard from "../../news/newscard";
 import NewsThumb from "../../news/newsthumb";
 import NewsItem from "../../news/newsitem";
+import type { NewsItem as NewsItemType } from "../../news/news.types";
 import type { SearchDisplayProps } from "../search.types";
 
-type NewsComponentProps = {
-  item: SearchDisplayProps["item"];
-  onClick: SearchDisplayProps["onClick"];
-  onEdit?: () => void;
-  onDelete?: () => void;
-};
-
-const TypedNewsCard = NewsCard as React.ComponentType<NewsComponentProps>;
-const TypedNewsThumb = NewsThumb as React.ComponentType<NewsComponentProps>;
-
-const SearchDisplay: React.FC<SearchDisplayProps> = ({ item, onClick, layout }) => {
+const SearchDisplay: React.FC<SearchDisplayProps> = ({ item: searchItem, onClick, layout }) => {
+  // search results for news are the same rows as `NewsItem`, typed loosely by the search package
+  const item = searchItem as unknown as NewsItemType;
   if (layout === "card") {
-    return <TypedNewsCard item={item} onClick={onClick} />;
+    return <NewsCard item={item} onClick={onClick} />;
   }
 
   if (layout === "thumb") {
-    return <TypedNewsThumb item={item} onClick={onClick} />;
+    return <NewsThumb item={item} onClick={onClick} />;
   }
 
   return (
