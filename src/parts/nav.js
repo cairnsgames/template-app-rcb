@@ -63,9 +63,6 @@ function NavPart() {
               <Nav.Link className="bg-primary" href="#doc" bg="primary">
                 Custom Document
               </Nav.Link>
-              <Nav.Link className="bg-primary" href="#apitest" bg="primary">
-                API Testing
-              </Nav.Link>
 
               <Nav.Link className="bg-primary" href="#qrcode" bg="primary">
                 QR Code
