@@ -3,6 +3,7 @@ import { useClasses } from '../context/ClassContext';
 import { startOfDay, endOfDay, startOfHour, addHours } from 'date-fns';
 import { Modal, Button, Form, InputGroup } from "react-bootstrap";
 import LocationSelect from '../../kloko/LocationSelect';
+import { KlokoUserLocation } from '../../kloko/kloko.types';
 import { toDateInputValue, toDateTimeInputValue } from './functions';
 import { AddClassModalProps, ClassFormData, ClassRepeatType } from '../classes.types';
 
@@ -32,7 +33,8 @@ const AddClassModal = ({ isOpen, onClose, classToEdit, currentDate }: AddClassMo
     }
   });
 
-  const setLocation = (location: { lat: string | number; lng: string | number; name: string }) => {
+  const setLocation = (location: KlokoUserLocation | undefined) => {
+    if (!location) return;
     const data = { ...formData, lat: location.lat, lng: location.lng, location: location.name };
     setFormData(data);
   }

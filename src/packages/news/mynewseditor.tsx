@@ -15,6 +15,7 @@ import { combineUrlAndPath } from "../../functions/combineurlandpath";
 import { useTranslation } from "react-i18next";
 
 import LocationSelect from "../../packages/kloko/LocationSelect";
+import { KlokoUserLocation } from "../../packages/kloko/kloko.types";
 import { CreateNewsItemRequest, MyNewsEditorProps } from "./news.types";
 
 const MyNewsEditor = ({ id, onClose }: MyNewsEditorProps) => {
@@ -37,7 +38,7 @@ const MyNewsEditor = ({ id, onClose }: MyNewsEditorProps) => {
   const [imageUrl, setImageUrl] = useState("");
   const [overlayText, setOverlayText] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
-  const [location, setLocation] = useState("");
+  const [location, setLocation] = useState<KlokoUserLocation | undefined>();
 
   const { addToast } = useToast();
 
