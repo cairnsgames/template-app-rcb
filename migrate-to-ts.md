@@ -264,19 +264,19 @@ Already fully `.tsx` (done with `search2`).
   - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/classes`
-- [ ] Convert `ClassContext.jsx` → `.tsx`
-- [ ] Convert `Classes.jsx`, `ClassesPage.jsx`, `MyClassesPage.jsx` → `.tsx`
-- [ ] Convert components/ and mockData/ to `.ts`/`.tsx`
-- [ ] Create `classes.types.ts`
-  - [ ] `Class` type
-  - [ ] `ClassContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert `ClassContext.jsx` → `.tsx`
+- [x] Convert `Classes.jsx`, `ClassesPage.jsx`, `MyClassesPage.jsx` → `.tsx`
+- [x] Convert components/ and mockData/ to `.ts`/`.tsx`
+- [x] Create `classes.types.ts`
+  - [x] `ClassItem` / `ClassFormData` types
+  - [x] `ClassContextType`
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/content` (8 files + display/ + edit/)
-- [ ] Convert all files to `.ts`/`.tsx`
-- [ ] Create `content.types.ts`
-  - [ ] `ContentItem` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert all files to `.ts`/`.tsx`
+- [x] Create `content.types.ts`
+  - [x] `ContentRecord` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/kloko` (partial — `EventQRCode.tsx` + `EventQRCode.types.ts` exist)
 Existing types: `EventQRCodeEvent`, `EventQRCodeProps`

@@ -41,14 +41,15 @@ export type CartItem = {
 export type AddCartItemRequest = {
   cart_id?: number;
   item_type_id: number;
-  item_id: number;
+  /** Defaults to 0 on the server when omitted (class bookings omit it). */
+  item_id?: number;
   parent_id?: number | null;
   title?: string;
   item_description?: string;
   supplier_id?: number;
   currency?: string;
-  /** Sent as a string by callers; the server casts it. */
-  price: string;
+  /** The server casts it to a float, so callers may send a string or a number. */
+  price: Decimal;
   quantity: number;
   commission_rate?: Decimal;
   booking_id?: number | null;

@@ -1,0 +1,20 @@
+import { Card } from "react-bootstrap";
+import ClassCard from "./classcard";
+import { SearchResultsProps } from "../classes.types";
+
+const SearchResults = ({ filteredClasses, handleClassClick }: SearchResultsProps) => {
+  return (
+    <div className="p-4">
+      <Card className="shadow">
+        {filteredClasses.map((cls) => (
+          <ClassCard key={cls.id} cls={cls} onClick={() => handleClassClick(cls)} variant="search" />
+        ))}
+        {filteredClasses.length === 0 && (
+          <Card.Body className="text-center text-muted">No classes match your search</Card.Body>
+        )}
+      </Card>
+    </div>
+  );
+};
+
+export default SearchResults;
