@@ -248,20 +248,20 @@ Already fully `.tsx` (done with `search2`).
   - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/breezo` (5 context files + 5 other files)
-- [ ] Convert context files to `.ts`/`.tsx`
-  - [ ] `breezoprovider.js` → `.tsx`
-  - [ ] `usecart.js` → `.ts`
-  - [ ] `useinvoices.js` → `.ts`
-  - [ ] `useorders.js` → `.ts`
-  - [ ] `usesupplier.js` → `.ts`
-- [ ] Convert remaining files to `.tsx`
-- [ ] Create `breezo.types.ts`
-  - [ ] `CartItem` type
-  - [ ] `Order` type
-  - [ ] `Invoice` type
-  - [ ] `Supplier` type
-  - [ ] `BreezoContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert context files to `.ts`/`.tsx`
+  - [x] `breezoprovider.js` → `.tsx`
+  - [x] `usecart.js` → `.ts`
+  - [x] `useinvoices.js` → `.ts`
+  - [x] `useorders.js` → `.ts`
+  - [x] `usesupplier.js` → `.ts`
+- [x] Convert remaining files to `.tsx`
+- [x] Create `breezo.types.ts`
+  - [x] `CartItem` type
+  - [x] `Order` type
+  - [x] `Invoice` type
+  - [x] `SupplierPayment` / `SupplierCommission` / `SupplierItem` types
+  - [x] `BreezoContext` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/classes`
 - [ ] Convert `ClassContext.jsx` → `.tsx`

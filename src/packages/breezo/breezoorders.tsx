@@ -1,13 +1,14 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Button, Modal, ListGroup, Badge } from "react-bootstrap";
-import { CartFill, CashStack } from "react-bootstrap-icons";
+import { CashStack } from "react-bootstrap-icons";
 import useOrders from "./context/useorders";
 import useUser from "../auth/context/useuser";
+import { BreezoWidgetProps, Order } from "./breezo.types";
 
-const BreezoOrders = (props) => {
-  const { orders, fetchOrders, setActiveOrderId, loading } = useOrders();
+const BreezoOrders = (props: BreezoWidgetProps) => {
+  const { orders, setActiveOrderId, loading } = useOrders();
   const [show, setShow] = useState(false);
-  const [pendingOrders, setPendingOrders] = useState([]);
+  const [pendingOrders, setPendingOrders] = useState<Order[]>([]);
   const { user } = useUser();
 
   // Filter for pending orders
@@ -23,7 +24,7 @@ const BreezoOrders = (props) => {
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
 
-  const selectOrder = (id) => {
+  const selectOrder = (id: number) => {
     setActiveOrderId(id);
     window.location.href = `#payorder/${id}`;
     handleClose();
