@@ -1,12 +1,13 @@
-import React from "react";
 import { Image, Table } from "react-bootstrap";
 import { Gift, Heart as Stamp, HeartFill as StampFill } from "react-bootstrap-icons";
 import "./loyaltycardcontent.css";
-import useUser from "../../auth/context/useuser";
 import pluralize from "pluralize";
 import { combineUrlAndPath } from "../../../functions/combineurlandpath";
+import { LoyaltyCardContentProps } from "../loyalty.types";
 
-const RewardMessage = ({ reward, item }) => {
+type RewardMessageProps = Pick<LoyaltyCardContentProps, "reward" | "item">;
+
+const RewardMessage = ({ reward, item }: RewardMessageProps) => {
   if (reward <= 0) {
     // No rewards to display
     return null;
@@ -23,7 +24,7 @@ const RewardMessage = ({ reward, item }) => {
   const startsWithArticle = /^(a|an|the)\b/i.test(description);
 
   // Function to pluralize the description
-  const getPlural = (text) => {
+  const getPlural = (text: string) => {
     // Basic pluralization by adding 's'
     // For more complex cases, consider using a library like 'pluralize'
     // return text.endsWith('s') ? text : `${text}s`;
@@ -36,7 +37,7 @@ const RewardMessage = ({ reward, item }) => {
   const rewardWord = reward === 1 ? "reward" : "rewards";
 
   if (startsWithArticle) {
-    const article = description.match(/^(a|an|the)\b/i)[0].toLowerCase();
+    const article = (description.match(/^(a|an|the)\b/i) as RegExpMatchArray)[0].toLowerCase();
     const itemDescription = description.replace(/^(a|an|the)\b\s*/i, "");
 
     return (
@@ -68,8 +69,7 @@ const RewardMessage = ({ reward, item }) => {
   }
 };
 
-const LoyaltyCardContent = ({ item, index, of, reward }) => {
-  const { user } = useUser();
+const LoyaltyCardContent = ({ item, index, of, reward }: LoyaltyCardContentProps) => {
   return (
     <div style={{height:"100%"}}>
       <div style={{fontSize:"0.7rem"}} className="text-center mb-2">Card {index+1} of {of}</div>

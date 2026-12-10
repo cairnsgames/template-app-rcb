@@ -1,12 +1,12 @@
-import React from 'react';
 import { Card, Table, OverlayTrigger, Tooltip } from 'react-bootstrap';
 import { Postage } from 'react-bootstrap-icons';
 import { useTranslation } from 'react-i18next';
+import { LoyaltyStamp, StampsTableProps } from './loyalty.types';
 
-const StampsTable = ({ stamps }) => {
+const StampsTable = ({ stamps }: StampsTableProps) => {
   const { t } = useTranslation();
 
-  const rows = [];
+  const rows: LoyaltyStamp[][] = [];
   for (let i = 0; i < stamps.length; i += 5) {
     rows.push(stamps.slice(i, i + 5));
   }
@@ -18,7 +18,7 @@ const StampsTable = ({ stamps }) => {
         <tbody>
           {rows.map((row, rowIndex) => (
             <tr key={rowIndex}>
-              {row.map((stamp, colIndex) => (
+              {row.map((stamp) => (
                 <OverlayTrigger
                   key={stamp.id}
                   placement="top"

@@ -2,8 +2,8 @@ import Tracker from "../../../tracker/tracker";
 import { useMembership } from "../../context/usemembership";
 
 const ApplicationList = () => {
-    const { applications } = useMembership();
-    
+  const { applications } = useMembership();
+
   return (
     <Tracker itemtype="application" id={0}>
       <h1>Application List</h1>

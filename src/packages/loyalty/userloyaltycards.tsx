@@ -1,6 +1,5 @@
-import React, { useState } from "react";
 import { useUserLoyalty } from "./context/userloyaltyprovider";
-import { Tabs, Tab, Card, Collapse, ListGroup, Button } from "react-bootstrap";
+import { Tabs, Tab, Card, ListGroup } from "react-bootstrap";
 import StampsCard from "./stampscard";
 import { useTranslation } from "react-i18next";
 
@@ -9,9 +8,8 @@ const UserLoyaltyCards = () => {
 
   const { cards, rewards, stamps, selectedCard, setSelectedCard } =
     useUserLoyalty();
-  const [open, setOpen] = useState(false);
 
-  const handleCardClick = (cardId) => {
+  const handleCardClick = (cardId: number) => {
     setSelectedCard(cardId);
   };
 

@@ -1,6 +1,9 @@
 import React from "react";
 import { Card } from "react-bootstrap";
 
+/**
+ * @param {{ title?: import("react").ReactNode, text?: import("react").ReactNode, message?: import("react").ReactNode, className?: string, children?: import("react").ReactNode }} props
+ */
 const InfoCard = ({ title, text, message, className, children }) => { // Accept className and children props
   const header = React.Children.toArray(children).find(child => child.type === InfoCard.Header) || title;
   const bodyText = React.Children.toArray(children).find(child => child.type === InfoCard.Body) || text;

@@ -1,23 +1,23 @@
-import React, { useContext, useState, useEffect } from "react";
+import { ChangeEvent, FormEvent, useContext, useState, useEffect } from "react";
 import { Form, Button, InputGroup, Spinner } from "react-bootstrap";
 import { LoyaltyContext } from "./context/loyaltyprovider";
 import useFileLoader from "../../packages/content/usefileloader";
-import useTenant from "../tenant/context/usetenant";
 import useUser from "../auth/context/useuser";
-import { useToast } from "../../packages/toasts/usetoast";
+import { useToast } from "../toasts/usetoast";
 import { combineUrlAndPath } from "../../functions/combineurlandpath";
 import { useTranslation } from 'react-i18next';
+import { LoyaltySystemFormData } from "./loyalty.types";
 
 const LoyaltySystemForm = () => {
   const { t } = useTranslation();
-  const { createSystem, updateSystem, system } = useContext(LoyaltyContext);
-  const { tenant } = useTenant();
-  const { user, token } = useUser();
+  const loyalty = useContext(LoyaltyContext);
+  if (!loyalty) {
+    throw new Error("LoyaltySystemForm was used outside of a LoyaltyProvider");
+  }
+  const { createSystem, updateSystem, system } = loyalty;
   const { addToast } = useToast();
 
-  const [formData, setFormData] = useState({
-    app_id: "",
-    venue_id: "",
+  const [formData, setFormData] = useState<LoyaltySystemFormData>({
     stamps_required: "10",
     name: "",
     description: "",
@@ -28,28 +28,17 @@ const LoyaltySystemForm = () => {
   const canSave =
     !!formData.name && !!formData.reward_description;
 
-  useEffect(() => {
-    const data = formData;
-    if (tenant) {
-      data.app_id = tenant;
-    }
-    if (user) {
-      data.venue_id = user.id;
-    }
-    setFormData(data);
-  }, [tenant, user]);
-
   const [imageUrl, setImageUrl] = useState(""); // Store the image URL
   const [hasChanges, setHasChanges] = useState(false); // Track if there are changes
 
 
-  const handleFileUploadSuccess = (response) => {
+  const handleFileUploadSuccess = (response: { filename: string }) => {
     const fileName = response.filename;
     setImageUrl(combineUrlAndPath(process.env.REACT_APP_FILES, fileName));
     return fileName;
   };
 
-  const handleFileUploadError = (error) => {
+  const handleFileUploadError = (error: string) => {
     console.error("File upload failed");
     addToast("File upload error", error, "danger" );
   };
@@ -58,7 +47,6 @@ const LoyaltySystemForm = () => {
     fileData,
     fileInputRef,
     status,
-    percent,
     loading,
     fileSelected,
     uploadFile,
@@ -68,17 +56,17 @@ const LoyaltySystemForm = () => {
   useEffect(() => {
     if (system) {
       setFormData({
-        app_id: system.app_id || "",
-        venue_id: system.venue_id || "",
-        stamps_required: system.stamps_required || "",
+        stamps_required: `${system.stamps_required ?? ""}`,
         name: system.name || "",
         description: system.description || "",
+        reward_description: system.reward_description || "",
+        image: system.image || "",
       });
       setImageUrl(system.image || "");
     }
   }, [system]);
 
-  const handleChange = (e) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData({
       ...formData,
@@ -87,12 +75,12 @@ const LoyaltySystemForm = () => {
     setHasChanges(true);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const updatedFormData = { ...formData };
 
-    if (isFileSelected) {
-      const fileName = await uploadFile(fileInputRef.current.files);
+    if (isFileSelected && fileInputRef.current?.files) {
+      const fileName = (await uploadFile(fileInputRef.current.files)) as string;
       updatedFormData.image = fileName;
     } else {
       updatedFormData.image = imageUrl;
@@ -104,16 +92,16 @@ const LoyaltySystemForm = () => {
         updatedFormData.name,
         updatedFormData.description,
         updatedFormData.image,
-        updatedFormData.stampsRequired,
-        updatedFormData.rewardDescription
+        Number(updatedFormData.stamps_required),
+        updatedFormData.reward_description
       );
     } else {
       await createSystem(
         updatedFormData.name,
         updatedFormData.description,
         updatedFormData.image,
-        updatedFormData.stampsRequired,
-        updatedFormData.rewardDescription
+        Number(updatedFormData.stamps_required),
+        updatedFormData.reward_description
       );
     }
   };

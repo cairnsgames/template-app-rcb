@@ -1,8 +1,6 @@
-// Filename: usermodal.js
-
-import React from "react";
 import { Modal, Button } from "react-bootstrap";
 import { useTranslation } from 'react-i18next';
+import { UserRewardModalProps } from './loyalty.types';
 
 const UserRewardModal = ({
   show,
@@ -12,7 +10,7 @@ const UserRewardModal = ({
   onClose,
   onAddStamp,
   onRedeemReward,
-}) => {
+}: UserRewardModalProps) => {
   const { t } = useTranslation();
 
   const stampsCollected =
@@ -37,15 +35,6 @@ const UserRewardModal = ({
             {customer?.firstname} {customer?.lastname}
           </strong>
         </p>
-        {customer?.avater && (
-          <div>
-            <img
-              src={customer?.avater}
-              alt={customer?.firstname}
-              className="img-fluid rounded-circle"
-            />
-          </div>
-        )}
         <p>{t('loyalty.stampsCollectedCount', { count: stampsCollected })}</p>
         <p>{t('loyalty.rewardsEarnedCount', { count: rewardsEarned })}</p>
       </Modal.Body>
