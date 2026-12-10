@@ -16,6 +16,7 @@ export type NominatimAddress = {
   city?: string;
   town?: string;
   village?: string;
+  hamlet?: string;
   county?: string;
   state?: string;
   postcode?: string;
@@ -41,6 +42,8 @@ export type NominatimSearchResult = {
   place_id: number;
   display_name: string;
   type: string;
+  /** Nominatim `class` (e.g. "place", "highway"). */
+  class?: string;
   /** Nominatim returns coordinates as strings. */
   lat: string;
   lon: string;

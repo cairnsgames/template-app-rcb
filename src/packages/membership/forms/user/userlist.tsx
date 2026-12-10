@@ -10,7 +10,7 @@ const UserList = () => {
     const { hasAccess } = useUser();
     const { impersonate } = useAuth();
     
-    const impersonateUser = (id) => {
+    const impersonateUser = (id: number | string) => {
       alert("Impersonate User " + id);
       if (impersonate(id)) {
         window.location.hash = "home";

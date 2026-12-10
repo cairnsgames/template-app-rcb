@@ -7,11 +7,12 @@ export type SearchTypeFilter = "news" | "event" | "class";
 export type SearchRoleSelection = number | "ALL_PARTNERS";
 
 export type SearchLocation = {
-  lat?: number;
-  lng?: number;
-  lon?: number;
-  latitude?: number;
-  longitude?: number;
+  /** Nominatim gives coordinates as strings; numbers are accepted too. */
+  lat?: number | string;
+  lng?: number | string;
+  lon?: number | string;
+  latitude?: number | string;
+  longitude?: number | string;
   distance?: number;
 };
 

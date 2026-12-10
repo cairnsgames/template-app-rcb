@@ -1,9 +1,10 @@
 import { Container, Row, Col } from "react-bootstrap";
+import { PageLayoutProps } from "./pagelayouts.types";
 
 // used to wrap a page to be full screen
 // middle = horiz and vertical center
 // center = horiz center
-const PageCentered = ({ className = "", style = {}, position, children }) => {
+const PageCentered = ({ className = "", style = {}, position, children }: PageLayoutProps) => {
   const classes = "p-2 pt-1";
   return (
     <Container

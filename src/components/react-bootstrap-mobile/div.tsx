@@ -1,16 +1,9 @@
-import React, { useState } from "react";
+import { MouseEvent, useState } from "react";
 import { CloseButton } from "react-bootstrap";
 import "./div.scss";
+import { DivProps } from "./div.types";
 
-/**
- * @param {{
- *   children?: import("react").ReactNode,
- *   onHide?: () => void,
- *   className?: string,
- *   style?: import("react").CSSProperties,
- * } & Record<string, unknown>} props
- */
-const Div = ({ children, onHide, className = "", style, ...props }) => {
+const Div = ({ children, onHide, className = "", style, ...props }: DivProps) => {
   const [isRendered, setIsRendered] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
 
@@ -20,7 +13,7 @@ const Div = ({ children, onHide, className = "", style, ...props }) => {
     }
   };
 
-  const handleClose = (e) => {
+  const handleClose = (e: MouseEvent) => {
     e.stopPropagation(); // Prevent click event propagation
     setIsVisible(false);
     if (onHide) {

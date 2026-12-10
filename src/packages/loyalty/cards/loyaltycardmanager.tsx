@@ -8,13 +8,14 @@ import {
   ChevronRight,
 } from "react-bootstrap-icons";
 import InfoCard from "../../../components/infocard/infocard";
+import { LoyaltyCardManagerProps } from "../loyalty.types";
 
-const LoyaltyCardManager = ({ items, rewards }) => {
+const LoyaltyCardManager = ({ items, rewards }: LoyaltyCardManagerProps) => {
   const [index, setIndex] = useState(0);
 
   const count = items?.length ?? 0;
 
-  const handleSelect = (selectedIndex) => {
+  const handleSelect = (selectedIndex: number) => {
     setIndex(selectedIndex);
   };
 

@@ -7,7 +7,7 @@ const PermissionsSummary = () => {
       <h2>Permissions Summary</h2>
       <ul>
         {user?.permissions?.map((permission) => (
-          <li key={permission}>
+          <li key={permission.name}>
             {permission.name}: {permission.permission}
           </li>
         ))}

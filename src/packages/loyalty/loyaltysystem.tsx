@@ -1,13 +1,12 @@
-import React, { useContext, useEffect, useState } from "react";
-import { LoyaltyContext, LoyaltyProvider } from "./context/loyaltyprovider";
+import { useContext, useState } from "react";
+import { LoyaltyContext } from "./context/loyaltyprovider";
 import { useUser } from "../auth/context/useuser";
 import StampsBarChart from "./stampsbarchart";
 import LoyaltyRewards from "./loyaltyrewards";
 import { Button } from "react-bootstrap";
 import { getImageSrc } from "../content/getimagesrc";
 import { Camera, InfoCircleFill } from "react-bootstrap-icons";
-import CapturePhoto from "../photo/capturephoto";
-import { useToast } from "../../packages/toasts/usetoast";
+import { useToast } from "../toasts/usetoast";
 import LoyaltySystemForm from "./loyaltysystemform";
 import InfoBox from "../../components/infobox/infobox";
 import UserRewardModal from "./userrewardmodal";
@@ -15,6 +14,14 @@ import LoadingSpinner from "../../components/spinner/spinner";
 import QRCodeScanner from "../photo/qrcodescanner";
 import Tracker from "../tracker/tracker";
 import { useTranslation } from 'react-i18next';
+
+const useLoyaltyContext = () => {
+  const context = useContext(LoyaltyContext);
+  if (!context) {
+    throw new Error("LoyaltySystems was used outside of a LoyaltyProvider");
+  }
+  return context;
+};
 
 const Loyalty = () => {
   const { t } = useTranslation();
@@ -29,7 +36,7 @@ const Loyalty = () => {
     customer,
     customerStamps,
     customerRewards,
-  } = useContext(LoyaltyContext);
+  } = useLoyaltyContext();
   const { user } = useUser();
   const { addToast } = useToast();
 
@@ -41,13 +48,19 @@ const Loyalty = () => {
   }
 
   const onAddStamp = () => {
+    if (!system || !customer) {
+      return;
+    }
     addUserStamp(system.id, customer.id);
-    addToast(t('loyalty.stampAdded'), 'success');
+    addToast("Loyalty", t('loyalty.stampAdded'), 'success');
     clearCustomer();
   };
   const onRedeemReward = () => {
+    if (!system || !customer) {
+      return;
+    }
     redeemUserReward(system.id, customer.id);
-    addToast(t('loyalty.rewardRedeemed'), 'info');
+    addToast("Loyalty", t('loyalty.rewardRedeemed'), 'info');
     clearCustomer();
   };
 
@@ -60,25 +73,17 @@ const Loyalty = () => {
     clearCustomer();
   };
 
-  const captureId = (id) => {
+  const captureId = (id: string) => {
     setShowCamera(false);
     setCustomerId(id);
     setShowCustomer(true);
   };
-  const capturePhoto = (photo) => {
-    setShowCamera(false);
-  };
-
-  const captureQRCode = (qrCode) => {
-    setShowCamera(false);
-  };
-
   if (!system) {
     return (
       <div className="m-3 packagesLoyaltySystem">
         <h2>{t('loyalty.programTitle')}</h2>
         <InfoBox>
-          <InfoBox.Header varaint="primary">
+          <InfoBox.Header variant="primary">
             <em>
               <InfoCircleFill /> {t('loyalty.aboutPrograms')}
             </em>
@@ -134,7 +139,7 @@ const Loyalty = () => {
           alt={system.name}
           style={{ maxWidth: "min(95vw, 500px)", height: "auto" }}
           onError={(e) => {
-            e.target.style.display = "none";
+            (e.target as HTMLImageElement).style.display = "none";
           }}
         />
       ) : (

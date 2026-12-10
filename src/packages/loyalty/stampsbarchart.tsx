@@ -1,4 +1,3 @@
-import React from "react";
 import { Bar } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -9,7 +8,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
-import { Container } from "react-bootstrap";
+import { StampsBarChartProps } from "./loyalty.types";
 
 // Register the required components
 ChartJS.register(
@@ -21,9 +20,9 @@ ChartJS.register(
   Legend
 );
 
-const StampsBarChart = ({ data }) => {
+const StampsBarChart = ({ data }: StampsBarChartProps) => {
   // Initialize the count array for stamps
-  const stampCounts = Array(10).fill(0); // from 0 to 9
+  const stampCounts: number[] = Array(10).fill(0); // from 0 to 9
 
   // Fill the count array based on the number of stamps collected
   data.forEach((item) => {

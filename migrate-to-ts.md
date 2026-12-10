@@ -230,22 +230,22 @@ Already fully `.tsx` (done with `search2`).
 ## Phase 6 — Complex packages (membership, loyalty, breezo, classes, content, kloko)
 
 ### `src/packages/membership`
-- [ ] Convert context files to `.ts`/`.tsx`
-  - [ ] `membershipsprovider.js` → `.tsx`
-  - [ ] `usemembership.js` → `.ts`
-- [ ] Convert forms/ to `.tsx`
-- [ ] Create `membership.types.ts`
-  - [ ] `Membership` type
-  - [ ] `MembershipContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert context files to `.ts`/`.tsx`
+  - [x] `membershipsprovider.js` → `.tsx`
+  - [x] `usemembership.js` → `.ts`
+- [x] Convert forms/ to `.tsx`
+- [x] Create `membership.types.ts`
+  - [x] `Application` / `MembershipUser` types
+  - [x] `MembershipContext` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/loyalty` (context + 8 files + cards/)
-- [ ] Convert context files to `.ts`/`.tsx`
-- [ ] Convert remaining files to `.tsx`
-- [ ] Create `loyalty.types.ts`
-  - [ ] `LoyaltyCard` type
-  - [ ] `LoyaltyContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert context files to `.ts`/`.tsx`
+- [x] Convert remaining files to `.tsx`
+- [x] Create `loyalty.types.ts`
+  - [x] `UserLoyaltyCard` / `SystemLoyaltyCard` types
+  - [x] `LoyaltyContext` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/breezo` (5 context files + 5 other files)
 - [ ] Convert context files to `.ts`/`.tsx`

@@ -1,9 +1,12 @@
-import { eventTupleToStore } from "@fullcalendar/core/internal";
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import { MouseEvent, useState, useEffect, useRef, useCallback } from "react";
+import { NominatimSearchResult } from "../packages/gps/gps.types";
+import { LocationResult, LocationResultType, LocationSearchProps, UserCoordinates } from "./LocationSearch.types";
 
 const DEBOUNCE_DELAY = 500;
 
-function SearchIcon({ className }) {
+type IconProps = { className?: string };
+
+function SearchIcon({ className }: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className={className} viewBox="0 0 16 16">
       <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
@@ -11,7 +14,7 @@ function SearchIcon({ className }) {
   );
 }
 
-function MapPinIcon({ className }) {
+function MapPinIcon({ className }: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className={className} viewBox="0 0 16 16">
       <path d="M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10" />
@@ -20,7 +23,7 @@ function MapPinIcon({ className }) {
   );
 }
 
-function NavigationIcon({ className }) {
+function NavigationIcon({ className }: IconProps) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className={className} viewBox="0 0 16 16">
       <path d="m7.665 6.982-.8 1.386a.25.25 0 0 1-.451-.039l-1.06-2.882a.25.25 0 0 1 .192-.333l3.026-.523a.25.25 0 0 1 .26.371l-.667 1.154.621.373A2.5 2.5 0 0 1 10 8.632V11H9V8.632a1.5 1.5 0 0 0-.728-1.286z" />
@@ -29,7 +32,7 @@ function NavigationIcon({ className }) {
   );
 }
 
-function calculateDistance(lat1, lon1, lat2, lon2) {
+function calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number) {
   const R = 6371; // km
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
@@ -42,18 +45,7 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
   return R * c;
 }
 
-/**
- * @param {{
- *   value?: unknown,
- *   onSelected?: (raw: object) => void,
- *   lat?: number | string,
- *   lng?: number | string,
- *   className?: string,
- *   style?: import("react").CSSProperties,
- *   debounceDelay?: number,
- * }} [props]
- */
-const LocationSearch =({
+const LocationSearch = ({
   value,
   onSelected,
   lat,
@@ -61,26 +53,27 @@ const LocationSearch =({
   className,
   style,
   debounceDelay = DEBOUNCE_DELAY,
-} = {}) => {
+}: LocationSearchProps = {}) => {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState([]);
+  const [results, setResults] = useState<LocationResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [searching, setSearching] = useState(false);
-  const [userLocation, setUserLocation] = useState(null);
-  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [userLocation, setUserLocation] = useState<UserCoordinates | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<NominatimSearchResult | null>(null);
 
   const hasTypedRef = useRef(false);
-  const debounceTimer = useRef(null);
-  const containerRef = useRef(null);
+  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (value && typeof value === "object") {
-      const addr = value.address || {};
+      const place = value as NominatimSearchResult;
+      const addr = place.address || {};
       const searchText = addr.suburb || addr.hamlet || addr.village || addr.town || addr.city || "";
       if (searchText) {
         setQuery(searchText);
-        setSelectedLocation(value);
+        setSelectedLocation(place);
       }
     }
   }, [value]);
@@ -110,8 +103,8 @@ const LocationSearch =({
   }, [lat, lng]);
 
   useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
+    const handleClickOutside = (e: globalThis.MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setShowResults(false);
       }
     };
@@ -120,10 +113,10 @@ const LocationSearch =({
   }, []);
 
   const processResults = useCallback(
-    (data, searchLower) => {
-      const processed = [];
+    (data: NominatimSearchResult[], searchLower: string) => {
+      const processed: LocationResult[] = [];
       const allowedTypes = ["city", "town", "suburb", "village", "hamlet", "administrative"];
-      const normalizeParent = (val) => {
+      const normalizeParent = (val?: string) => {
         if (!val) return undefined;
         const lower = val.toLowerCase();
         if (lower.includes("ward") || lower.includes("municipality") || lower.includes("metropolitan")) return undefined;
@@ -142,7 +135,7 @@ const LocationSearch =({
         const village = address.village;
         const hamlet = address.hamlet;
 
-        const matchesQuery = (field) => field && field.toLowerCase().includes(searchLower);
+        const matchesQuery = (field?: string) => field && field.toLowerCase().includes(searchLower);
         if (!(matchesQuery(suburb) || matchesQuery(city) || matchesQuery(town) || matchesQuery(village) || matchesQuery(hamlet))) continue;
 
         let displayText = "";
@@ -161,7 +154,9 @@ const LocationSearch =({
         }
 
         const rawType = String(item.type);
-        const resolvedType = ["city", "town", "suburb", "village", "hamlet"].includes(rawType) ? rawType : "city";
+        const resolvedType: LocationResultType = ["city", "town", "suburb", "village", "hamlet"].includes(rawType)
+          ? (rawType as LocationResultType)
+          : "city";
 
         processed.push({ id: item.place_id, displayText, type: resolvedType, raw: item });
       }
@@ -179,9 +174,9 @@ const LocationSearch =({
   );
 
   const fetchLocations = useCallback(
-    async (searchQuery) => {
+    async (searchQuery: string) => {
       try {
-        const params = {
+        const params: Record<string, string> = {
           q: searchQuery,
           format: "json",
           addressdetails: "1",
@@ -225,7 +220,7 @@ const LocationSearch =({
     };
   }, [query, fetchLocations, debounceDelay, searching]);
 
-  const handleSelect = (event, result) => {
+  const handleSelect = (event: MouseEvent, result: LocationResult) => {
     event.preventDefault();
     event.stopPropagation();
     setShowResults(false);

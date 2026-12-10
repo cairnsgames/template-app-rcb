@@ -16,12 +16,6 @@ import type { SearchPageProps, SearchResultItem } from "./search.types";
 
 import "../news/news.scss";
 
-type LocationSearchProps = {
-  onSelected: (location: SearchPageProps extends never ? never : import("./search.types").SearchLocation | null) => void;
-};
-
-const TypedLocationSearch = LocationSearch as React.ComponentType<LocationSearchProps>;
-
 const Search: React.FC<SearchPageProps> = ({ layout = "default", items = 99999 }) => {
   const { t } = useTranslation();
   const {
@@ -83,7 +77,7 @@ const Search: React.FC<SearchPageProps> = ({ layout = "default", items = 99999 }
             <h4>{t("Search")}</h4>
             <Row className="mb-2">
               <Col>
-                <TypedLocationSearch onSelected={setTempLocation} />
+                <LocationSearch onSelected={setTempLocation} />
               </Col>
             </Row>
 
@@ -173,7 +167,7 @@ const Search: React.FC<SearchPageProps> = ({ layout = "default", items = 99999 }
           <>
             <Row className="mb-3 align-items-center">
               <Col xs={8} sm={10} md={11} className="my-2">
-                <TypedLocationSearch onSelected={applyLocation} />
+                <LocationSearch onSelected={applyLocation} />
               </Col>
               <Col xs={4} sm={2} md={1} className="text-right">
                 <Button
