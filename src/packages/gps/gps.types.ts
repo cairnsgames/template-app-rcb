@@ -35,3 +35,14 @@ export type GPSContextValue = {
   loading: boolean;
   getLocationDetails: (lat: number, lng: number) => Promise<GpsAddressParts | null>;
 };
+
+/** Item of Nominatim `GET /search?format=json` as returned (and passed on) by `external/LocationSearch`. */
+export type NominatimSearchResult = {
+  place_id: number;
+  display_name: string;
+  type: string;
+  /** Nominatim returns coordinates as strings. */
+  lat: string;
+  lon: string;
+  address?: NominatimAddress;
+};

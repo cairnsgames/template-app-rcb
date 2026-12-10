@@ -2,7 +2,15 @@ import React, { useState } from "react";
 import { CloseButton } from "react-bootstrap";
 import "./div.scss";
 
-const Div = ({ children, onHide, className, style, ...props }) => {
+/**
+ * @param {{
+ *   children?: import("react").ReactNode,
+ *   onHide?: () => void,
+ *   className?: string,
+ *   style?: import("react").CSSProperties,
+ * } & Record<string, unknown>} props
+ */
+const Div = ({ children, onHide, className = "", style, ...props }) => {
   const [isRendered, setIsRendered] = useState(true);
   const [isVisible, setIsVisible] = useState(true);
 

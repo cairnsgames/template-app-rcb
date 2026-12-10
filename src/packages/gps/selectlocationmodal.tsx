@@ -2,21 +2,13 @@ import React, { useState, useEffect } from "react";
 import { Modal, Button } from "react-bootstrap";
 import { Map } from "react-bootstrap-icons";
 import { useMapEvents } from "react-leaflet";
+import { LeafletMouseEvent } from "leaflet";
 import MapDisplay from "../map/mapdisplay";
+import { MapMarker } from "../map/map.types";
 import "./selectlocationmodal.scss";
 
 type LatLng = { lat: number; lng: number };
 type Position = [number, number] | LatLng;
-
-type MapMarker = {
-  id: number;
-  pinid: string;
-  lat: number;
-  lng: number;
-  category: string;
-  subcategory: string[];
-  color: string;
-};
 
 type SelectedLocation = { lat: number; lng: number; name: string | null };
 
@@ -43,13 +35,16 @@ const SelectLocationModal = ({ onSelectLocation, onSelectAddress, defaultStart }
 
   const markers = marker ? [marker] : [];
 
-  const selectMapLocation = (e: { latlng?: LatLng } & LatLng) => {
-    const latlng = e.latlng || e;
+  const selectMapLocation = (e: LeafletMouseEvent) => {
+    const latlng = e.latlng;
     const newMarker: MapMarker = {
       id: 0,
       pinid: "New" + Date.now(),
       lat: latlng.lat,
       lng: latlng.lng,
+      title: "",
+      name: "",
+      offerings: [],
       category: "",
       subcategory: [],
       color: "blue",

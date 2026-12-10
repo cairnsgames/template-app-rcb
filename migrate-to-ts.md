@@ -181,52 +181,49 @@ Existing types: `PropertyValue`, `Property`
 
 ---
 
-## Phase 5 — Feature packages (reviews, store, search, map, news, partner)
+## Phase 5 — Feature packages (reviews, store, search, map, news, partner) ✅
 
 ### `src/packages/reviews` (3 files)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `reviews.types.ts`
-  - [ ] `Review` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert to `.ts`/`.tsx`
+- [x] Create `reviews.types.ts`
+  - [x] `Review` type
+  - [x] API response types → `logUntypedResponse` until typed
 
-### `src/packages/store` (4 files)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `store.types.ts`
-  - [ ] `StoreItem` type
-  - [ ] `StoreState` type
-  - [ ] API response types → `logUntypedResponse` until typed
+### `src/packages/store` — deleted
+Unused (nothing imported it, no `REACT_APP_STORE_API`, and its files imported modules that don't exist), so the package was removed rather than converted.
 
-### `src/packages/search` (4 files)
-- [ ] Convert to `.ts`/`.tsx`
-- [ ] Create `search.types.ts`
-  - [ ] `SearchQuery` type
-  - [ ] `SearchResult` type
-  - [ ] API response types → `logUntypedResponse` until typed
+### `src/packages/search`
+Already fully `.tsx` (done with `search2`).
+- [x] Convert to `.ts`/`.tsx`
+- [x] Create `search.types.ts`
+  - [x] `SearchQuery` type
+  - [x] `SearchResult` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/map` (13 files)
-- [ ] Convert context files to `.ts`/`.tsx`
-- [ ] Convert component files to `.tsx`
-- [ ] Create `map.types.ts`
-  - [ ] `MapMarker` type
-  - [ ] `MapConfig` type
-  - [ ] `MapContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert context files to `.ts`/`.tsx`
+- [x] Convert component files to `.tsx`
+- [x] Create `map.types.ts`
+  - [x] `MapMarker` type
+  - [x] `MapConfig` type
+  - [x] `MapContext` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/news` (14 files)
-- [ ] Convert `newscontext.js` → `.tsx`
-- [ ] Convert remaining files to `.tsx`
-- [ ] Create `news.types.ts`
-  - [ ] `NewsItem` type
-  - [ ] `NewsContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert `newscontext.js` → `.tsx`
+- [x] Convert remaining files to `.tsx`
+- [x] Create `news.types.ts`
+  - [x] `NewsItem` type
+  - [x] `NewsContext` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/partner` (9 files)
-- [ ] Convert `partnercontext.js` → `.tsx`
-- [ ] Convert remaining files to `.tsx`
-- [ ] Create `partner.types.ts`
-  - [ ] `Partner` type
-  - [ ] `PartnerContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert `partnercontext.js` → `.tsx`
+- [x] Convert remaining files to `.tsx`
+- [x] Create `partner.types.ts`
+  - [x] `Partner` type
+  - [x] `PartnerContext` type
+  - [x] API response types → `logUntypedResponse` until typed
 
 ---
 

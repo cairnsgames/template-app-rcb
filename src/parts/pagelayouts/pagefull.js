@@ -3,6 +3,14 @@ import { Container, Row, Col } from "react-bootstrap";
 // used to wrape a page to be full screen
 // middle = horiz and vertical center
 // center = horiz center
+/**
+ * @param {{
+ *   className?: string,
+ *   style?: import("react").CSSProperties,
+ *   position?: string,
+ *   children?: import("react").ReactNode,
+ * }} props
+ */
 const PageFull = ({ className = "", style = {}, position, children }) => {
   const classes = "pt-1";
   return (
