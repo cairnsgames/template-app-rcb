@@ -296,8 +296,8 @@ Unused files deleted: `klokoeventsasnews.js`, `klokoform.js`, `context/klokoeven
 ### `src/packages/apitest`
 - [ ] Convert `provider.js` → `.ts`/`.tsx`
 
-### `src/packages/fullcalendar`
-- [ ] Convert weekview/ files to `.ts`/`.tsx`
+### `src/packages/fullcalendar` ✅
+- [x] Deleted: nothing imported `weekview/` (a demo copied from a template that also imported the uninstalled `reactstrap`)
 
 ---
 
