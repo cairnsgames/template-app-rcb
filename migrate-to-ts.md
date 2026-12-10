@@ -301,6 +301,12 @@ Unused files deleted: `klokoeventsasnews.js`, `klokoform.js`, `context/klokoeven
 
 ---
 
+## Phase 8 — Everything outside `src/packages` ✅
+- [x] Deleted 72 `.js` files unreachable from `index.js` (legacy `routing.js`, template demo pages, unused components/calendar/wizard/masonry) and the unused `auth/components/summary.tsx`
+- [x] Converted `app`, `index`, `providers/`, `components/`, `mobile/` (incl. `pages/partners`), `pages/`, `parts/`, `styles/`, `sitedown` — no `.js` files remain under `src`
+
+---
+
 ## Tracking: All `logUntypedResponse` calls still in use
 
 Run `grep -r "logUntypedResponse(" src` to see which API responses still need real types.
