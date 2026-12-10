@@ -1,11 +1,12 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Table, Row, Col } from "react-bootstrap";
 import { useOrders } from "./context/useorders";
 import useUser from "../auth/context/useuser";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import PayGate from "./paygate";
+import { BreezoOrderIdProps } from "./breezo.types";
 
-const BreezoPayNow = ({ id }) => {
+const BreezoPayNow = ({ id }: BreezoOrderIdProps) => {
   const { activeOrder, orderPaid, setActiveOrderId, orderItems, loading } =
     useOrders();
   const { user } = useUser();
@@ -34,11 +35,6 @@ const BreezoPayNow = ({ id }) => {
 
   const paypalclientId =
     "Ab0yjA8p7PebhbjRYAr7T1_F2tvN9Rq2B2DH-4Jh9D3EU3nEaG3oRoDJm0aSlWY_Tty1tqr6CbnBLqAr";
-
-  const initialOptions = {
-    clientId: paypalclientId,
-    currency: "USD",
-  };
 
   return (
     <PayPalScriptProvider options={{ clientId: paypalclientId }}>
@@ -93,14 +89,14 @@ const BreezoPayNow = ({ id }) => {
               orderItems.map((item) => (
                 <tr key={item.id}>
                   <td>{item.item_description}</td>
-                  <td>{item.price}</td>
+                  <td>{Number(item.price)}</td>
                   <td>{item.quantity}</td>
-                  <td>R{(item.price * item.quantity).toFixed(2)}</td>
+                  <td>R{(Number(item.price) * item.quantity).toFixed(2)}</td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan="4">No items found for this order.</td>
+                <td colSpan={4}>No items found for this order.</td>
               </tr>
             )}
           </tbody>
@@ -115,7 +111,7 @@ const BreezoPayNow = ({ id }) => {
         {activeOrder.status === "pending" && (
           <Row>
             <Col>
-              <PayGate onGetOrder={getOrder} onPaid={doPaid}  />
+              <PayGate onGetOrder={getOrder} onPaid={doPaid} />
             </Col>
           </Row>
         )}

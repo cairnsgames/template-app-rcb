@@ -25,13 +25,7 @@ const ProvidersWithSettingsAndFeatures = ({
       useSettings={useSettings}
       useFeatureFlag={useFeatureFlag}
     >
-      <BreezoProvider
-        user={user}
-        tenant={tenant}
-        token={token}
-        useSettings={useSettings}
-        useFeatureFlag={useFeatureFlag}
-      >
+      <BreezoProvider user={user} tenant={tenant} token={token}>
         <NewsProvider>{children}</NewsProvider>
       </BreezoProvider>
     </KlokoProviders>

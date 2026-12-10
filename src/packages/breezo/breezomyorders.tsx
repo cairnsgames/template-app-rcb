@@ -1,22 +1,25 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Table, Form, Row, Col, Button } from "react-bootstrap";
 import { ArrowUp, ArrowDown, ArrowDownUp } from "react-bootstrap-icons";
 import { useOrders } from "./context/useorders";
+import { Order } from "./breezo.types";
+
+type SortColumn = "id" | "created" | "status" | "total_price";
 
 const BreezoMyOrders = () => {
-  const { orders, fetchOrders } = useOrders();
-  const [filteredOrders, setFilteredOrders] = useState([]);
+  const { orders } = useOrders();
+  const [filteredOrders, setFilteredOrders] = useState<Order[]>([]);
   const [statusFilter, setStatusFilter] = useState("all");
   const [orderTypeFilter, setOrderTypeFilter] = useState("all");
   const [sinceFilter, setSinceFilter] = useState("");
-  const [sortColumn, setSortColumn] = useState(null);
-  const [sortOrder, setSortOrder] = useState("asc");
+  const [sortColumn, setSortColumn] = useState<SortColumn | null>(null);
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   const hasLoyaltyInvoices = orders.some(
     (order) => order.order_details === "Loyalty Invoice"
   );
 
-  const handleSort = (column) => {
+  const handleSort = (column: SortColumn) => {
     if (sortColumn === column) {
       setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
     } else {
@@ -25,7 +28,7 @@ const BreezoMyOrders = () => {
     }
   };
 
-  const SortIcon = ({ column }) => {
+  const SortIcon = ({ column }: { column: SortColumn }) => {
     if (sortColumn !== column) return <ArrowDownUp className="ms-1 text-muted" size={12} />;
     return sortOrder === "asc"
       ? <ArrowUp className="ms-1" size={12} />
@@ -60,17 +63,17 @@ const BreezoMyOrders = () => {
 
     if (sortColumn) {
       updatedOrders.sort((a, b) => {
-        let valA = a[sortColumn];
-        let valB = b[sortColumn];
+        let valA: string | number;
+        let valB: string | number;
         if (sortColumn === "created") {
-          valA = new Date(valA);
-          valB = new Date(valB);
+          valA = new Date(a.created).getTime();
+          valB = new Date(b.created).getTime();
         } else if (sortColumn === "total_price") {
-          valA = Number(valA);
-          valB = Number(valB);
+          valA = Number(a.total_price);
+          valB = Number(b.total_price);
         } else {
-          valA = String(valA ?? "").toLowerCase();
-          valB = String(valB ?? "").toLowerCase();
+          valA = String(a[sortColumn] ?? "").toLowerCase();
+          valB = String(b[sortColumn] ?? "").toLowerCase();
         }
         if (valA < valB) return sortOrder === "asc" ? -1 : 1;
         if (valA > valB) return sortOrder === "asc" ? 1 : -1;
@@ -81,7 +84,7 @@ const BreezoMyOrders = () => {
     setFilteredOrders(updatedOrders);
   }, [orders, statusFilter, orderTypeFilter, sinceFilter, sortColumn, sortOrder]);
 
-  const handleOrderClick = (order) => {
+  const handleOrderClick = (order: Order) => {
     if (order.status === "pending") {
       window.location.hash = `#payorder/${order.id}`;
     } else {

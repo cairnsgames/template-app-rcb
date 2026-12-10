@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Button, Modal, ListGroup, Badge } from "react-bootstrap";
 import { CartFill, TrashFill } from "react-bootstrap-icons";
 import useCart from "./context/usecart";
 import useUser from "../auth/context/useuser";
+import { BreezoWidgetProps } from "./breezo.types";
 
-const BreezoCart = (props) => {
+const BreezoCart = (props: BreezoWidgetProps) => {
   const { carts, cartItems, deleteItem } = useCart();
   const [show, setShow] = useState(false);
   const { user } = useUser();
@@ -29,7 +30,7 @@ const BreezoCart = (props) => {
   const handleShow = () => {
     setShow(true);
   };
-  const deleteAnItem = (id) => {
+  const deleteAnItem = (id: number) => {
     deleteItem(id);
   };
 
@@ -62,7 +63,7 @@ const BreezoCart = (props) => {
               {cartItems.map((item, index) => (
                 <ListGroup.Item key={index}>
                   <div>
-                    {item.quantity} x {item.title} - R {Number(item.price * item.quantity).toFixed(2)}
+                    {item.quantity} x {item.title} - R {(Number(item.price) * item.quantity).toFixed(2)}
                     <Button variant="outline-primary" className="float-end">
                       <TrashFill
                         onClick={() => {

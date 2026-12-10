@@ -1,11 +1,11 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useOrders } from "./context/useorders";
 import { Table } from "react-bootstrap";
 import PageFull from "../../parts/pagelayouts/pagefull";
+import { BreezoOrderIdProps } from "./breezo.types";
 
-const BreezoMyOrderDetails = (props) => {
+const BreezoMyOrderDetails = ({ id }: BreezoOrderIdProps) => {
   const { setActiveOrderId, activeOrder, orderItems, loading } = useOrders();
-  const { id } = props;
 
   useEffect(() => {
     setActiveOrderId(id);
@@ -41,23 +41,23 @@ const BreezoMyOrderDetails = (props) => {
                 <td>{item.item_description}</td>
                 <td>R{item.price}</td>
                 <td>{item.quantity}</td>
-                <td>R{(item.price * item.quantity).toFixed(2)}</td>
+                <td>R{(Number(item.price) * item.quantity).toFixed(2)}</td>
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan="4">No items found for this order.</td>
+              <td colSpan={4}>No items found for this order.</td>
             </tr>
           )}
         </tbody>
       <tfoot>
         <tr>
-          <td colSpan="3" style={{ textAlign: "right" }}><strong>Total:</strong></td>
-          <td>R{orderItems.reduce((total, item) => total + (item.price * item.quantity), 0).toFixed(2)}</td>
+          <td colSpan={3} style={{ textAlign: "right" }}><strong>Total:</strong></td>
+          <td>R{orderItems.reduce((total, item) => total + Number(item.price) * item.quantity, 0).toFixed(2)}</td>
         </tr>
       </tfoot>
       </Table>
-    </PageFull  >
+    </PageFull>
   );
 };
 
