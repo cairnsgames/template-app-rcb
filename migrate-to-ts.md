@@ -293,8 +293,8 @@ Unused files deleted: `klokoeventsasnews.js`, `klokoform.js`, `context/klokoeven
 
 ## Phase 7 — Remaining packages
 
-### `src/packages/apitest`
-- [ ] Convert `provider.js` → `.ts`/`.tsx`
+### `src/packages/apitest` ✅
+- [x] Deleted with `pages/apitest`: legacy template code only reachable from the unused `src/routing.js`, and it called `useGAPIV2` with the wrong arguments
 
 ### `src/packages/fullcalendar` ✅
 - [x] Deleted: nothing imported `weekview/` (a demo copied from a template that also imported the uninstalled `reactstrap`)

@@ -28,7 +28,6 @@ import ReviewPage from "./pages/reviewpage";
 import TourPage from "./pages/tourpage";
 import FormPage from "./pages/form/formpage";
 import DocsPage from "./pages/doc/docspage";
-import APITestPage from "./pages/apitest/apitestpage";
 import WizardPage from "./pages/wizard/wizardpage.js";
 import TranslationPage from "./pages/translationpage.js";
 import MagicLoginPage from "./pages/auth/magiccodepage.js";
@@ -144,11 +143,6 @@ const Routing = () => {
         <Route is={"map"}>
           <Suspense fallback={<div>Loading...</div>}>
             <MapPage />
-          </Suspense>
-        </Route>
-        <Route is={"apitest"}>
-          <Suspense fallback={<div>Loading...</div>}>
-            <APITestPage />
           </Suspense>
         </Route>
         <Route is={"qrcode"}>
