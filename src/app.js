@@ -1,8 +1,6 @@
 import React, { useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { Container } from "react-bootstrap";
 import Providers from "./providers/providers";
-import Routing from "./routing";
 import { ErrorBoundary } from "react-error-boundary";
 import SiteDown from "./sitedown";
 import Toasts from "@cairnsgames/toasts/toasts";
@@ -16,9 +14,6 @@ const App = () => {
        <SSRProvider> 
       <Providers>
       <MobileApp />
-        {/* <Container fluid style={{overflowY: "auto", padding: "0px"}}>
-          <Routing />
-        </Container> */}
         <Toasts />
       </Providers>
       </SSRProvider>
