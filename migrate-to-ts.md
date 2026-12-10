@@ -264,30 +264,28 @@ Already fully `.tsx` (done with `search2`).
   - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/classes`
-- [ ] Convert `ClassContext.jsx` → `.tsx`
-- [ ] Convert `Classes.jsx`, `ClassesPage.jsx`, `MyClassesPage.jsx` → `.tsx`
-- [ ] Convert components/ and mockData/ to `.ts`/`.tsx`
-- [ ] Create `classes.types.ts`
-  - [ ] `Class` type
-  - [ ] `ClassContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert `ClassContext.jsx` → `.tsx`
+- [x] Convert `Classes.jsx`, `ClassesPage.jsx`, `MyClassesPage.jsx` → `.tsx`
+- [x] Convert components/ and mockData/ to `.ts`/`.tsx`
+- [x] Create `classes.types.ts`
+  - [x] `ClassItem` / `ClassFormData` types
+  - [x] `ClassContextType`
+  - [x] API response types → `logUntypedResponse` until typed
 
 ### `src/packages/content` (8 files + display/ + edit/)
-- [ ] Convert all files to `.ts`/`.tsx`
-- [ ] Create `content.types.ts`
-  - [ ] `ContentItem` type
-  - [ ] API response types → `logUntypedResponse` until typed
+- [x] Convert all files to `.ts`/`.tsx`
+- [x] Create `content.types.ts`
+  - [x] `ContentRecord` type
+  - [x] API response types → `logUntypedResponse` until typed
 
-### `src/packages/kloko` (partial — `EventQRCode.tsx` + `EventQRCode.types.ts` exist)
-Existing types: `EventQRCodeEvent`, `EventQRCodeProps`
-- [ ] Convert context files (10 .js) to `.ts`/`.tsx`
-- [ ] Convert remaining component files to `.tsx`
-- [ ] Create `kloko.types.ts` (main domain types)
-  - [ ] `KlokoEvent` type
-  - [ ] `KlokoClass` type
-  - [ ] `KlokoBooking` type
-  - [ ] `KlokoContext` type
-  - [ ] API response types → `logUntypedResponse` until typed
+### `src/packages/kloko` ✅
+Unused files deleted: `klokoeventsasnews.js`, `klokoform.js`, `context/klokoeventsprovider.js`.
+- [x] Convert context files (provider, location provider, providers, 6 hooks) to `.ts`/`.tsx`
+- [x] Convert remaining component files to `.tsx` (incl. `eventform/`, `locations/`, `mycalendar/`, `kloko.tsx`)
+- [x] Create `kloko.types.ts` (main domain types)
+  - [x] `KlokoEvent`, `KlokoBooking`, `KlokoCalendar`, `KlokoTemplate`, `KlokoEventClass`, ticket and location types
+  - [x] `KlokoMyEventContextType`, `KlokoLocationContextType`, `KlokoMyCalendarContextType`
+  - [x] API calls go through `apiFetch` with typed responses (no `logUntypedResponse` left in kloko)
   - [x] `EventQRCodeEvent` type (in `eventform/EventQRCode.types.ts`)
   - [x] `EventQRCodeProps` type (in `eventform/EventQRCode.types.ts`)
 
