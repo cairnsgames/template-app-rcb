@@ -1,7 +1,6 @@
+const webpack = require("webpack");
 const HtmlWebPackPlugin = require("html-webpack-plugin");
-const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
 const Dotenv = require("dotenv-webpack");
-const deps = require("./package.json").dependencies;
 const path = require("path");
 const CopyPlugin = require("copy-webpack-plugin");
 
@@ -74,23 +73,9 @@ module.exports = (_, argv) => {
     },
 
     plugins: [
-      new ModuleFederationPlugin({
-        name: "Cairnsgames",
-        filename: "remoteEntry.js",
-        remotes: {},
-        exposes: {},
-        shared: {
-          ...deps,
-          react: {
-            singleton: true,
-            requiredVersion: deps.react,
-          },
-          "react-dom": {
-            singleton: true,
-            requiredVersion: deps["react-dom"],
-          },
-        },
-      }),
+      // The markdown editor lazy-loads ~90 tiny CodeMirror language modes as separate chunks.
+      // Cap the chunk count so webpack merges the small ones.
+      new webpack.optimize.LimitChunkCountPlugin({ maxChunks: 15 }),
       new HtmlWebPackPlugin({
         template: "./src/index.html",
       }),
