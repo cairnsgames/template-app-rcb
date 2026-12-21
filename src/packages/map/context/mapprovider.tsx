@@ -68,10 +68,12 @@ const getFilteredMarkers = (rawMarkers: MapMarker[], filters: MapFilters): MapMa
   const endDateFilter = filters.dateRange?.end || isoDate(new Date(new Date().setDate(new Date().getDate() + 70)));
 
   return rawMarkers.filter((marker) => {
-    const { start_time: startDate, category, keywords } = marker;
+    const { start_time: startDate, end_time: endDate, category, keywords } = marker;
 
     // Respect the `oldEvents` toggle: if it's false, filter out past items.
-    if (!filters.oldEvents && startDate && new Date(startDate) < new Date()) {
+    // An event stays visible (and its tickets purchasable) until it has ended.
+    const closeTime = endDate || startDate;
+    if (!filters.oldEvents && closeTime && new Date(closeTime) < new Date()) {
       return false;
     }
 
