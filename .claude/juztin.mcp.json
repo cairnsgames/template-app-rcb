@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "three-to-focus": {
+      "type": "http",
+      "url": "http://localhost:3078/mcp",
+      "headers": {
+        "Authorization": "Bearer ${TTF_MCP_KEY}",
+        "X-Tenant-ID": "3515ce3b-164d-11f1-946d-fe88d4cc3569"
+      }
+    }
+  }
+}

@@ -123,3 +123,5 @@ dist
 .screen-auth/
 screen-tests/
 .screens/*
+# Juztin agent secrets (Three to Focus MCP key)
+.env.juztin
