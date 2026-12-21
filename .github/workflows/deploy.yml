@@ -34,3 +34,8 @@ jobs:
           local-dir: ./dist/
           server-dir: /
           timeout: 120000
+          # Large videos are uploaded manually once; they rarely change and break the FTP deploy
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/*.mp4

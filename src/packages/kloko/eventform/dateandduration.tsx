@@ -94,10 +94,11 @@ const DateAndDuration = ({
                 >
                   <option value="">{t('dateAndDuration.selectDuration')}</option>
                   <option value="30">30 minutes</option>
-                  <option value="60">60 minutes</option>
-                  <option value="90">90 minutes</option>
-                  <option value="120">120 minutes</option>
-                  <option value="180">3 hours +</option>
+                  <option value="60">1 hour</option>
+                  <option value="120">2 hours</option>
+                  <option value="180">3 hours</option>
+                  <option value="240">4 hours</option>
+                  <option value="600">5+ hours</option>
                 </Form.Select>
               </InputGroup>
             </Form.Group>
