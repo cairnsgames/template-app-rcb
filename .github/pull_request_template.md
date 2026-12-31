@@ -8,7 +8,7 @@
 
 -
 
-## How to test on Dev (https://servuka.runeworkz.com)
+## How to test on https://juzt.dance
 
 <!-- Required. Explain how to test these changes through the front end. Explain the steps to take and the expected result. -->
 
