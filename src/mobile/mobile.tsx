@@ -1,10 +1,10 @@
 import React from "react";
 import MobileMain from "./mobilemain";
-import useTitle from "../hooks/usetitle";
+import { useRouteSeo } from "../packages/seo/useseo";
 import useFavicon from "../hooks/usefavicon";
 
 const MobileApp = () => {
-  useTitle("Juzt.Dance");
+  useRouteSeo();
   useFavicon("/favicons/logo.png");
 
   return (
