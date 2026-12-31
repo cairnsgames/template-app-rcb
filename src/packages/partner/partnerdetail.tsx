@@ -6,6 +6,8 @@ import PartnerNews from "./partnernews";
 import PartnerEvents from "./partnerevents";
 import PartnerClasses from "./partnerclasses";
 import { Partner, PartnerDetailProps, PartnerSectionKey } from "./partner.types";
+import { useSeo } from "../seo/useseo";
+import { toDescription } from "../seo/applyseo";
 
 const PartnerDetail = (props: PartnerDetailProps) => {
   const { match, id } = props;
@@ -43,6 +45,24 @@ const PartnerDetail = (props: PartnerDetailProps) => {
   const toggle = (key: PartnerSectionKey) => {
     setOpenSections((s) => ({ ...s, [key]: !s[key] }));
   };
+
+  // activePartner can still hold the previously viewed partner while this one loads
+  const seoPartner =
+    activePartner && String(activePartner.user_id) === String(partnerId) ? activePartner : null;
+  const seoName = seoPartner
+    ? `${seoPartner.firstname || ""} ${seoPartner.lastname || ""}`.trim() || seoPartner.username
+    : null;
+  useSeo(
+    seoName
+      ? {
+          title: `${seoName} | Juzt.Dance`,
+          description: toDescription(
+            seoPartner.bio || seoPartner.description || `${seoName} on Juzt.Dance.`
+          ),
+          image: seoPartner.avatar || undefined,
+        }
+      : null
+  );
 
   if (!partnerId) {
     return <div className="partner-detail"><h2>Partner Detail</h2><p>No partner id provided.</p></div>;

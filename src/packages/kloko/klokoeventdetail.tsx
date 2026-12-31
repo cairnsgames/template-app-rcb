@@ -7,6 +7,8 @@ import { formatEventDate } from "./eventfunctions";
 import BookingSection from "./klokobookingsection";
 import Tracker from "../tracker/tracker";
 import EventClassCard from "./klokoeventclasscard";
+import { useSeo } from "../seo/useseo";
+import { toDescription } from "../seo/applyseo";
 
 type KlokoEventDetailProps = {
   /** Event id from the `events/{id}` route. */
@@ -21,6 +23,20 @@ const KlokoEventDetail = ({ id }: KlokoEventDetailProps) => {
       setEventId(id);
     }
   }, []);
+
+  // activeEvent can still hold the previously viewed event while this one loads
+  const seoEvent = activeEvent && String(activeEvent.id) === String(id) ? activeEvent : null;
+  useSeo(
+    seoEvent && {
+      title: `${seoEvent.title} | Juzt.Dance`,
+      description: toDescription(
+        `${formatEventDate(seoEvent.start_time, seoEvent.end_time)}. ${seoEvent.description ?? ""}`,
+      ),
+      image: seoEvent.image?.trim()
+        ? combineUrlAndPath(process.env.REACT_APP_FILES, seoEvent.image)
+        : undefined,
+    },
+  );
 
   if (!activeEvent) {
     return (

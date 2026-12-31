@@ -4,10 +4,24 @@ import HighlightText from "../../components/highlighttext";
 import { combineUrlAndPath } from "../../functions/combineurlandpath";
 import Tracker from "../tracker/tracker";
 import { FullNewsItemProps } from "./news.types";
+import { useSeo } from "../seo/useseo";
+import { toDescription } from "../seo/applyseo";
 
 const FullNewsItem = ({ id }: FullNewsItemProps) => {
   const { getNewsById } = useNews();
   const item = id === undefined ? undefined : getNewsById(id);
+
+  useSeo(
+    item
+      ? {
+          title: `${item.title} | Juzt.Dance`,
+          description: toDescription(item.body || item.title),
+          image: item.image_url
+            ? combineUrlAndPath(process.env.REACT_APP_FILES, item.image_url)
+            : undefined,
+        }
+      : null
+  );
 
   if (!item) {
     return <div>News item not found</div>;

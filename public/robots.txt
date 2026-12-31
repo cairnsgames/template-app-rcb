@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juzt.dance/sitemap.xml
